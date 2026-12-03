@@ -1,20 +1,27 @@
-# Chromium to Firefox extension
-A Chromium extension to open URLs in Firefox with a right-click.
+# Chromium-to-Firefox extension
 
-Personally, I like to separate regular web browsing from my core email, calendar and other apps.
-I use Chromium for all Google apps, and Firefox for everything else.
-If an email contains a link, I need to copy it, switch to Firefox, and paste it.
-This extension streamlines that process by adding Firefox to the menu when you right-click a link.
+![License](https://img.shields.io/github/license/44digits/chromium_to_firefox_extension)
+![Platform](https://img.shields.io/badge/platform-Ubuntu%20%28Snap%29-E95420)
+![Browsers](https://img.shields.io/badge/browsers-Chromium%20%7C%20Firefox-blue)
 
-The solution consists of a Chromium extension and a small Python server that accepts URLs and
-launches Firefox to open them. This may seem like more than is needed, but my setup has some restrictions:
+This extension adds a right-click option for opening links from Chromium in Firefox.
+
+It was created to keep Google applications (such as Gmail and Gemini) in Chromium while
+opening other websites in Firefox. Right-click any link in Chromium and select the option
+to open it in Firefox.
+
+## Prerequisites
+
+This extension was created for a specific setup:
 - Ubuntu
-- Chromium installed as a snap
-- Firefox installed as a snap
+- Chromium installed as a Snap
+- Firefox installed as a Snap, available on your `PATH` as `firefox`
+- Python 3 (standard library only; no packages to install)
 
-Chromium as a snap has greater restrictions than Chromium installed traditionally (in `/usr/bin` or `/usr/local/bin`).
-For example, it cannot run a bash script that could launch Firefox with a specific URL.
-Fortunately, Chromium can call a local HTTP server, which then launches Firefox.
+Snap-packaged Chromium has tighter restrictions than a traditional installation in
+`/usr/bin` or `/usr/local/bin`. For example, it cannot directly run a shell script to
+launch Firefox with a specific URL. This extension therefore includes a small Python
+server that Chromium can contact on the local machine.
 
 ## How it works
 
@@ -32,28 +39,21 @@ flowchart LR
 ```
 
 1. The user right-clicks a link in Chromium and chooses **Open link in Firefox**.
-2. The extension sends the link's URL to the local relay server.
+2. The extension sends the link's URL to the local relay server on port 18080.
 3. The server launches Firefox with that URL.
 
-## Files
+The extension consists of four files:
+- `manifest.json`: Defines the extension for Chromium.
+- `background.js`: Adds the right-click option and forwards selected link URLs.
+- `firefox_relay_server.py`: Runs the Python server that receives requests on port 18080.
+- `chromium-firefox-relay.desktop`: Launches the Python server and Chromium together.
 
-- `manifest.json` — the extension manifest.
-- `background.js` — adds "Open link in Firefox" to the right-click menu for links and sends the URL to the local server.
-- `firefox_relay_server.py` — a local server (port 18080) that receives URLs and opens them in Firefox.
-- `chromium-firefox-relay.desktop` — a desktop launcher that starts the relay server and Chromium together.
-
-## Instructions
-
-### Requirements
-
-- Chromium
-- Firefox, available on your `PATH` as `firefox`
-- Python 3 (standard library only; no packages to install)
+## Installation
 
 ### 1. Get the code
 
 Clone this repository into a regular (non-hidden) folder in your home directory, for example `~/bin`.
-Chromium as a snap can only read files in your home directory, and not in hidden folders such as `~/.local`.
+Snap-packaged Chromium can only read files in your home directory, and not in hidden folders such as `~/.local`.
 
 ```bash
 mkdir -p ~/bin && cd ~/bin
@@ -62,9 +62,9 @@ git clone <repository URL> chromium_to_firefox_extension
 
 ### 2. Load the extension in Chromium
 
-1. Open `chrome://extensions` in Chromium.
-2. Turn on **Developer mode** (top-right corner).
-3. Click **Load unpacked** and select the `chromium_to_firefox_extension` folder.
+1. Open `chrome://extensions/`.
+2. Turn on **Developer mode** in the upper-right corner.
+3. Select **Load unpacked**, then choose the directory containing `manifest.json`.
 
 ### 3. Start the relay server
 
@@ -88,10 +88,16 @@ Then right-click any link in Chromium and choose **Open link in Firefox**.
    cp chromium-firefox-relay.desktop ~/.local/share/applications/
    ```
 
-3. Search for **Chromium Firefox Relay** in your app launcher and use it in place of the regular Chromium icon.
+3. Search for **Chromium Firefox Relay** in the Ubuntu app menu, add it to the dock, and use it in place of the regular Chromium icon.
 
-### Troubleshooting
+## Troubleshooting
 
 - **Nothing happens when you click the menu item:** check that the server is running and that port 18080 is free.
   Errors appear in the extension's service worker console (`chrome://extensions` → **Inspect views: service worker**).
 - **The menu item is missing:** reload the extension from `chrome://extensions`.
+
+## Limitations and security
+
+This extension is intended for a single user and is not configured for system-wide use.
+The Python server does not authenticate requests.
+It listens on the local machine and opens URLs requested by clients that can reach it.
