@@ -16,6 +16,25 @@ Chromium as a snap has greater restrictions than Chromium installed traditionall
 For example, it cannot run a bash script that could launch Firefox with a specific URL.
 Fortunately, Chromium can call a local HTTP server, which then launches Firefox.
 
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph Chromium["Chromium browser (snap)"]
+        Ext["Extension<br/>background.js"]
+    end
+    Server["Python relay server<br/>firefox_relay_server.py<br/>localhost:18080"]
+    Firefox["Firefox browser (snap)"]
+
+    User(["User right-clicks a link →<br/>Open link in Firefox"]) --> Ext
+    Ext -- "HTTP POST /open<br/>{ url }" --> Server
+    Server -- "runs: firefox URL" --> Firefox
+```
+
+1. The user right-clicks a link in Chromium and chooses **Open link in Firefox**.
+2. The extension sends the link's URL to the local relay server.
+3. The server launches Firefox with that URL.
+
 ## Files
 
 - `manifest.json` — the extension manifest.
