@@ -28,9 +28,9 @@ server that Chromium can contact on the local machine.
 ```mermaid
 flowchart LR
     subgraph Chromium["Chromium browser (snap)"]
-        Ext["Extension<br/>background.js"]
+        Ext["Open in Firefox extension<br/>open-in-firefox.js"]
     end
-    Server["Python relay server<br/>firefox_relay_server.py<br/>localhost:18080"]
+    Server["Python relay server<br/>open-in-firefox-server.py<br/>localhost:18080"]
     Firefox["Firefox browser (snap)"]
 
     User(["User right-clicks a link →<br/>Open link in Firefox"]) --> Ext
@@ -44,9 +44,9 @@ flowchart LR
 
 The extension consists of four files:
 - `manifest.json`: Defines the extension for Chromium.
-- `background.js`: Adds the right-click option and forwards selected link URLs.
-- `firefox_relay_server.py`: Runs the Python server that receives requests on port 18080.
-- `chromium-firefox-relay.desktop`: Launches the Python server and Chromium together.
+- `open-in-firefox.js`: Adds the right-click option and forwards selected link URLs.
+- `open-in-firefox-server.py`: Runs the Python server that receives requests on port 18080.
+- `open-in-firefox.desktop`: Launches the Python server and Chromium together.
 
 ## Installation
 
@@ -72,23 +72,23 @@ The extension sends links to the server at `http://localhost:18080`, so the serv
 To test it, start it in a terminal:
 
 ```bash
-python3 ~/bin/chromium_to_firefox_extension/firefox_relay_server.py
+python3 ~/bin/chromium_to_firefox_extension/open-in-firefox-server.py
 ```
 
 Then right-click any link in Chromium and choose **Open link in Firefox**.
 
 ### 4. (Optional) Start the server with Chromium automatically
 
-`chromium-firefox-relay.desktop` is a launcher that starts the server and Chromium together.
+`open-in-firefox.desktop` is a launcher that starts the server and Chromium together.
 
 1. Edit the `Exec=` line and replace `<<PATH TO EXTENSION>>` with the folder that contains the repository (for example `~/bin`).
 2. Install the launcher:
 
    ```bash
-   cp chromium-firefox-relay.desktop ~/.local/share/applications/
+   cp open-in-firefox.desktop ~/.local/share/applications/
    ```
 
-3. Search for **Chromium Firefox Relay** in the Ubuntu app menu, add it to the dock, and use it in place of the regular Chromium icon.
+3. Search for **Open in Firefox** in the Ubuntu app menu, add it to the dock, and use it in place of the regular Chromium icon.
 
 ## Troubleshooting
 

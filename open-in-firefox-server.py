@@ -1,4 +1,4 @@
-"""Firefox Relay Server.
+"""Open in Firefox server.
 
 Date: 2026-10-13
 User: 44digits
@@ -70,7 +70,7 @@ def run():
     """Start the local relay server and keep it running until interrupted."""
     server_address = ('127.0.0.1', PORT)
     httpd = http.server.HTTPServer(server_address, LinkHandler)
-    print(f"[ * ] Python Link-Relay Server running on http://localhost:{PORT}")
+    print(f"[ * ] Open in Firefox server running on http://localhost:{PORT}")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

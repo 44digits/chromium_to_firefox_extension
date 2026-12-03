@@ -6,9 +6,9 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Chromium Firefox Relay
+Name=Open in Firefox
 Comment=Launches the Python URL relay server and Chromium
-Exec=bash -c "python3 <<PATH TO EXTENSION>>/chromium_to_firefox_extension/firefox_relay_server.py & chromium"
+Exec=bash -c "python3 <<PATH TO EXTENSION>>/chromium_to_firefox_extension/open-in-firefox-server.py & chromium"
 Icon=chromium-browser
 Terminal=false
 Categories=Network;WebBrowser;
